@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}{{ site.hero_title }} · SMK Negeri 49 Jakarta{% endblock %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+{% set bulan = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'] %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-org">SMK Negeri 49 Jakarta</p>
+      <h1>{{ site.hero_title }}</h1>
+      <p class="hero-sub">{{ site.hero_subtitle }}</p>
+      <div class="hero-actions">
+        <a class="btn yellow" href="{{ url_for('program_kerja') }}">Lihat program kerja</a>
+        <a class="btn line-light" href="{{ url_for('koraslan') }}">Kirim aspirasi</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="hero-art" aria-hidden="true"><span class="big">49</span><i class="ring"></i><i class="dots"></i><i class="bar"></i></div>
+      <img src="{{ url_for('static', filename='img/hero-banner.jpg') }}" alt="Kegiatan OSIS MPK 49" onerror="this.remove()">
+      {% if agenda %}{% set a = agenda[0] %}
+      <a class="hero-event" href="{{ url_for('agenda') }}">
+        <span class="d"><b>{{ a.event_date[8:10] }}</b><span>{{ bulan[a.event_date[5:7]|int - 1] }}</span></span>
+        <span><small>Agenda berikutnya</small><strong>{{ a.title }}</strong><em>{{ a.location or 'SMK Negeri 49 Jakarta' }}</em></span>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="quick" aria-label="Layanan utama">
+    <a href="{{ url_for('program_kerja') }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg><strong>Program kerja</strong><span>Rencana dan perkembangan kegiatan pengurus.</span></a>
+    <a href="{{ url_for('agenda') }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><strong>Agenda</strong><span>Kalender kegiatan OSIS MPK.</span></a>
+    <a href="{{ url_for('koraslan') }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><strong>KORASLAN</strong><span>Sampaikan aspirasi dan pengaduan.</span></a>
+    <a href="{{ url_for('lacak') }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><strong>Lacak aspirasi</strong><span>Cek status laporan dengan kode.</span></a>
+  </nav>
+</div>
+
+<div class="wrap">
+  <section class="section about">
+    <div>
+      <h2>Organisasi siswa yang bekerja terbuka</h2>
+      <p>{{ site.osis_profile }}</p>
+      <a class="text-link" href="{{ url_for('profil') }}">Baca profil lengkap</a>
+    </div>
+    <div class="vision">
+      <h3>Visi</h3>
+      <p>{{ site.vision }}</p>
+      <p class="small">{{ site.mission }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>Sembilan bidang kerja</h2><p>Program kerja OSIS MPK 49 dibagi ke dalam sembilan seksi bidang (sekbid).</p></div><a class="text-link" href="{{ url_for('program_kerja') }}">Lihat semua program</a></div>
+    <ul class="sekbid sekbid-wrap">
+      {% for s in sekbid_list %}<li><b>{{ loop.index }}</b><span>{{ s.split(' — ')[1] if ' — ' in s else s }}</span></li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>Agenda mendatang</h2><p>Kegiatan dan tanggal penting yang akan datang.</p></div><a class="text-link" href="{{ url_for('agenda') }}">Buka kalender</a></div>
+    <div class="agenda-list">
+      {% for x in agenda %}<article class="agenda-item"><div class="agenda-date"><b>{{ x.event_date[8:10] }}</b><span>{{ bulan[x.event_date[5:7]|int - 1] }}</span></div><div class="agenda-detail"><h3>{{ x.title }}</h3><p>{{ x.location or 'SMK Negeri 49 Jakarta' }}{% if x.description %} · {{ x.description|truncate(90) }}{% endif %}</p></div></article>
+      {% else %}<div class="empty">Belum ada agenda mendatang. Pengurus akan memperbaruinya.</div>{% endfor %}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>Berita terbaru</h2><p>Kabar kegiatan dan informasi dari OSIS MPK.</p></div><a class="text-link" href="{{ url_for('berita') }}">Semua berita</a></div>
+    {% if news %}
+    <div class="news-layout">
+      {% set f = news[0] %}
+      <article class="news-feature">
+        <div class="news-cover">{% if f.image %}<img src="{{ url_for('uploaded',name=f.image) }}" alt="">{% endif %}</div>
+        <div class="news-body"><span class="meta">{{ f.created_at[:10] }}</span><h3><a href="{{ url_for('berita_detail',id=f.id) }}">{{ f.title }}</a></h3><p>{{ f.excerpt|truncate(170) }}</p><a class="text-link" href="{{ url_for('berita_detail',id=f.id) }}">Baca selengkapnya</a></div>
+      </article>
+      <div class="news-stack">
+        {% for x in news[1:] %}<article class="news-card"><span class="meta">{{ x.created_at[:10] }}</span><h3><a href="{{ url_for('berita_detail',id=x.id) }}">{{ x.title }}</a></h3><p>{{ x.excerpt|truncate(110) }}</p><a class="text-link" href="{{ url_for('berita_detail',id=x.id) }}">Baca selengkapnya</a></article>{% endfor %}
+      </div>
+    </div>
+    {% else %}<div class="empty">Belum ada berita yang diterbitkan.</div>{% endif %}
+  </section>
+
+  {% if gallery %}
+  <section class="section">
+    <div class="section-head"><div><h2>Dari galeri</h2></div><a class="text-link" href="{{ url_for('galeri') }}">Buka galeri</a></div>
+    <div class="strip">{% for g in gallery %}<a href="{{ url_for('galeri') }}">{% if g.filename.rsplit('.',1)[-1].lower() in ['mp4','webm'] %}<video src="{{ url_for('uploaded',name=g.filename) }}" muted preload="metadata"></video>{% else %}<img src="{{ url_for('uploaded',name=g.filename) }}" alt="{{ g.title }}" loading="lazy">{% endif %}</a>{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  <section class="section">
+    <div class="cta">
+      <div><h2>Punya masukan untuk sekolah kita?</h2><p>Lewat KORASLAN, siapa pun di lingkungan sekolah bisa menyampaikan aspirasi dan memantau tindak lanjutnya dengan kode pelacakan.</p></div>
+      <div class="actions"><a class="btn red" href="{{ url_for('koraslan') }}">Kirim aspirasi</a><a class="text" href="{{ url_for('lacak') }}">Sudah punya kode? Lacak di sini</a></div>
+    </div>
+  </section>
+</div>
+{% endblock %}

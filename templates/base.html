@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{ site.hero_title }}{% endblock %}</title>
+<meta name="description" content="Situs resmi OSIS MPK 49, organisasi siswa SMK Negeri 49 Jakarta: program kerja, agenda, berita, prestasi, dan ruang aspirasi siswa.">
+<meta name="theme-color" content="#17365d">
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css',v=css_v) }}">
+</head>
+<body>
+{% set ep = request.endpoint %}
+<a class="skip" href="#isi">Langsung ke isi halaman</a>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="OSIS MPK 49, ke beranda">
+      <span class="logos">
+        <span class="mark" aria-hidden="true">49</span>
+        <img src="{{ url_for('static', filename='img/logo-osis.png') }}" alt="" onload="this.closest('.brand').classList.add('has-logo')" onerror="this.remove()">
+        <img src="{{ url_for('static', filename='img/logo-mpk.png') }}" alt="" onload="this.closest('.brand').classList.add('has-logo')" onerror="this.remove()">
+      </span>
+      <span class="brand-text"><strong>OSIS MPK 49</strong><small>SMK Negeri 49 Jakarta</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-utama" aria-label="Buka menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main-nav" id="menu-utama" aria-label="Menu utama">
+      <a href="{{ url_for('profil') }}" {% if ep=='profil' %}aria-current="page"{% endif %}>Profil</a>
+      <a href="{{ url_for('program_kerja') }}" {% if ep=='program_kerja' %}aria-current="page"{% endif %}>Program kerja</a>
+      <a href="{{ url_for('agenda') }}" {% if ep=='agenda' %}aria-current="page"{% endif %}>Agenda</a>
+      <a href="{{ url_for('berita') }}" {% if ep in ['berita','berita_detail'] %}aria-current="page"{% endif %}>Berita</a>
+      <a href="{{ url_for('prestasi') }}" {% if ep=='prestasi' %}aria-current="page"{% endif %}>Prestasi</a>
+      <a href="{{ url_for('galeri') }}" {% if ep=='galeri' %}aria-current="page"{% endif %}>Galeri</a>
+      <a class="nav-aspirasi" href="{{ url_for('koraslan') }}" {% if ep in ['koraslan','lacak'] %}aria-current="page"{% endif %}>KORASLAN</a>
+    </nav>
+    <details class="login-menu">
+      <summary>{% if user %}{{ user.name.split()[0] }}{% else %}Masuk{% endif %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="login-panel">
+        {% if user %}
+          <a href="{{ url_for('dashboard') }}">Dashboard</a>
+          {% if user.role=='admin' %}<a href="{{ url_for('users') }}">Buat akun siswa<small>Satu per satu atau massal</small></a>{% endif %}
+          <a href="{{ url_for('logout') }}">Keluar</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Masuk sebagai siswa<small>Unggah karya ke galeri</small></a>
+          <a href="{{ url_for('admin_login') }}">Masuk sebagai admin<small>Admin, humas, dan pengurus</small></a>
+        {% endif %}
+      </div>
+    </details>
+  </div>
+</header>
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="container"><div class="alerts" role="status">{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}</div></div>{% endif %}{% endwith %}
+<main id="isi" class="{% block main_class %}container{% endblock %}">
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand"><strong>OSIS MPK 49</strong><small>SMK Negeri 49 Jakarta</small><p>{{ site.hero_subtitle }}</p></div>
+    <div class="footer-links"><strong>Tentang kami</strong><a href="{{ url_for('profil') }}">Profil organisasi</a><a href="{{ url_for('program_kerja') }}">Program kerja</a><a href="{{ url_for('prestasi') }}">Prestasi</a></div>
+    <div class="footer-links"><strong>Informasi</strong><a href="{{ url_for('agenda') }}">Agenda kegiatan</a><a href="{{ url_for('berita') }}">Berita</a><a href="{{ url_for('galeri') }}">Galeri</a></div>
+    <div class="footer-links"><strong>Layanan siswa</strong><a href="{{ url_for('koraslan') }}">Kirim aspirasi</a><a href="{{ url_for('lacak') }}">Lacak aspirasi</a><a href="{{ url_for('login') }}">Masuk siswa</a></div>
+  </div>
+  <div class="footer-bottom"><span>© {{ year }} OSIS MPK 49 SMK Negeri 49 Jakarta</span><span>Dikelola oleh pengurus OSIS MPK</span></div>
+</footer>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const toggle = document.querySelector('.menu-toggle');
+  toggle?.addEventListener('click', () => {
+    const open = header.classList.toggle('nav-open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+  });
+  const login = document.querySelector('.login-menu');
+  document.addEventListener('click', e => { if (login && !login.contains(e.target)) login.removeAttribute('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') login?.removeAttribute('open'); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Profil · OSIS MPK 49{% endblock %}{% block content %}
+<section class="page-head"><nav class="crumb" aria-label="Jejak halaman"><a href="{{ url_for('home') }}">Beranda</a><span>Profil</span></nav><h1>Profil</h1><p>Mengenal organisasi, visi, dan tujuan OSIS MPK 49 SMK Negeri 49 Jakarta.</p></section>
+<div class="content-grid">
+<section class="panel profile-panel" id="profil-osis"><h2>OSIS dan MPK 49 Jakarta</h2><p>{{ site.osis_profile }}</p></section>
+<section class="panel profile-panel" id="profil-sekolah"><h2>{{ site.school_profile }}</h2><p>SMK Negeri 49 Jakarta adalah sekolah tempat OSIS dan MPK menjalankan program kerja dan menampung aspirasi siswa.</p></section>
+<section class="panel profile-panel" id="profil-visi"><h2>Visi dan misi</h2><h3>Visi</h3><p>{{ site.vision }}</p><h3>Misi</h3><p>{{ site.mission }}</p></section>
+<section class="panel profile-panel" id="profil-website"><h2>Tentang situs ini</h2><p>{{ site.website_profile }}</p></section>
+</div>
+{% endblock %}

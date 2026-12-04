@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Galeri · OSIS MPK 49{% endblock %}{% block content %}
+<section class="page-head"><nav class="crumb" aria-label="Jejak halaman"><a href="{{ url_for('home') }}">Beranda</a><span>Galeri</span></nav><h1>Galeri</h1><p>Foto dan video kegiatan serta karya warga sekolah.</p>{% if user %}<a class="btn primary" href="{{ url_for('gallery_upload') }}">Unggah karya</a>{% endif %}</section>
+<div class="gallery">{% for x in items %}<article class="gallery-item">{% if x.filename.rsplit('.',1)[-1].lower() in ['mp4','webm'] %}<video controls preload="metadata" src="{{ url_for('uploaded',name=x.filename) }}"></video>{% else %}<img src="{{ url_for('uploaded',name=x.filename) }}" alt="{{ x.title }}" loading="lazy">{% endif %}<div><h3>{{ x.title }}</h3>{% if x.caption %}<p>{{ x.caption }}</p>{% endif %}</div></article>{% else %}<div class="empty">Belum ada karya yang dipublikasikan.</div>{% endfor %}</div>
+{% endblock %}

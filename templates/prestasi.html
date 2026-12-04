@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Prestasi · OSIS MPK 49{% endblock %}{% block content %}
+<section class="page-head"><nav class="crumb" aria-label="Jejak halaman"><a href="{{ url_for('home') }}">Beranda</a><span>Prestasi</span></nav><h1>Prestasi</h1><p>Pencapaian siswa SMK Negeri 49 Jakarta di berbagai bidang.</p></section>
+<div class="cards">{% for x in items %}<article class="panel achv">
+{% if x.image %}<div class="media"><img src="{{ url_for('uploaded',name=x.image) }}" alt="" loading="lazy"></div>{% endif %}
+<div class="body"><span class="tag">{{ x.level or x.category or 'Prestasi' }}{% if x.year %} · {{ x.year }}{% endif %}</span><h2>{{ x.title }}</h2>{% if x.student_name %}<p class="who">{{ x.student_name }}</p>{% endif %}{% if x.description %}<p>{{ x.description }}</p>{% endif %}</div>
+</article>{% else %}<div class="empty">Prestasi siswa akan ditampilkan di sini.</div>{% endfor %}</div>
+{% endblock %}

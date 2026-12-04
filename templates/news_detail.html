@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}{{ item.title }} · OSIS MPK 49{% endblock %}{% block content %}
+<article class="article"><nav class="crumb" aria-label="Jejak halaman"><a href="{{ url_for('home') }}">Beranda</a><a href="{{ url_for('berita') }}">Berita</a></nav><span class="meta">{{ item.created_at[:10] }}</span><h1>{{ item.title }}</h1><p class="lead">{{ item.excerpt }}</p>{% if item.image %}<div class="media"><img src="{{ url_for('uploaded',name=item.image) }}" alt=""></div>{% endif %}<div class="article-body">{{ item.body|e|replace('\n','<br>')|safe }}</div><a class="text-link" href="{{ url_for('berita') }}">Kembali ke daftar berita</a></article>
+{% endblock %}

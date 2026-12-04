@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Program Kerja · OSIS MPK 49{% endblock %}{% block content %}
+<section class="page-head"><nav class="crumb" aria-label="Jejak halaman"><a href="{{ url_for('home') }}">Beranda</a><span>Program kerja</span></nav><h1>Program kerja</h1><p>Rencana, perkembangan, dan dokumentasi program kerja pengurus OSIS MPK.</p></section>
+<div class="proker">{% for x in items %}{% set sc = (x.status or 'belum dimulai')|lower|replace(' ','-') %}
+<article class="proker-item status-{{ sc }}-b">
+  <div><span class="tag">{{ x.section }}</span><h2>{{ x.title }}</h2>{% if x.description %}<p>{{ x.description }}</p>{% endif %}</div>
+  <div class="side"><span class="status status-{{ sc }}">{{ x.status }}</span>{% if x.deadline %}<small class="meta">Target {{ x.deadline }}</small>{% endif %}</div>
+  {% if x.documentation %}<div class="media">{% if x.documentation.rsplit('.',1)[-1].lower() in ['mp4','webm'] %}<video controls preload="metadata" src="{{ url_for('uploaded',name=x.documentation) }}"></video>{% else %}<img src="{{ url_for('uploaded',name=x.documentation) }}" alt="Dokumentasi {{ x.title }}" loading="lazy">{% endif %}</div>{% endif %}
+</article>{% else %}<div class="empty">Program kerja akan tampil setelah ditambahkan pengurus.</div>{% endfor %}</div>
+{% endblock %}

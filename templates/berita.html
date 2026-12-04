@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Berita · OSIS MPK 49{% endblock %}{% block content %}
+<section class="page-head"><nav class="crumb" aria-label="Jejak halaman"><a href="{{ url_for('home') }}">Beranda</a><span>Berita</span></nav><h1>Berita</h1><p>Informasi dan kabar terbaru dari kegiatan OSIS MPK.</p></section>
+<div class="cards">{% for x in items %}<article class="panel post">
+{% if x.image %}<div class="media"><img src="{{ url_for('uploaded',name=x.image) }}" alt="" loading="lazy"></div>{% endif %}
+<div class="body"><span class="meta">{{ x.created_at[:10] }}</span><h2 style="font-size:1.25rem;margin:6px 0 8px"><a href="{{ url_for('berita_detail',id=x.id) }}">{{ x.title }}</a></h2><p style="font-size:15px">{{ x.excerpt|truncate(140) }}</p><a class="text-link" href="{{ url_for('berita_detail',id=x.id) }}">Baca selengkapnya</a></div>
+</article>{% else %}<div class="empty">Belum ada berita.</div>{% endfor %}</div>
+{% endblock %}

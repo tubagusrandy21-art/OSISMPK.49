@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Akun siswa massal · OSIS MPK 49{% endblock %}{% block content %}
+<section class="page-head"><nav class="crumb" aria-label="Jejak halaman"><a href="{{ url_for('home') }}">Beranda</a><a href="{{ url_for('dashboard') }}">Dashboard</a><span>Akun siswa massal</span></nav><h1>Buat akun siswa massal</h1><p>Tempel daftar siswa, satu baris per siswa, dengan format <code>username,nama lengkap</code>.</p></section>
+<div class="form-panel">
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Daftar siswa<textarea name="data" rows="10" placeholder="4921001,Andi Pratama&#10;4921002,Bunga Lestari"></textarea></label>
+    <label>Password default (opsional, minimal 12 karakter)<input type="text" name="default_password" placeholder="Kosongkan agar memakai Siswa49!{username}"></label>
+    <button class="btn primary" type="submit">Buat akun</button>
+  </form>
+</div>
+{% if created %}<section class="section" style="margin-top:0"><h2 style="color:var(--ok)">Berhasil ({{ created|length }})</h2><pre class="panel" style="white-space:pre-wrap;margin:14px 0">{% for c in created %}{{ c }}
+{% endfor %}</pre><p><strong>Bagikan data ini ke siswa dan minta mereka mengganti password setelah login pertama.</strong></p></section>{% endif %}
+{% if failed %}<section class="section" style="margin-top:0"><h2 style="color:var(--bad)">Gagal ({{ failed|length }})</h2><pre class="panel" style="white-space:pre-wrap;margin:14px 0">{% for f in failed %}{{ f }}
+{% endfor %}</pre></section>{% endif %}
+{% endblock %}
